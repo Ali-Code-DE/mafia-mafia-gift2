@@ -54,10 +54,10 @@ send.addEventListener('click', async () => {
   send.textContent = 'در حال ارسال...';
 
   try {
-    const res = await fetch('https://red-waterfall-d130.ahmadreza6913521.workers.dev/', {
+    const res = await fetch('https://autumn-mouse-4e39.ahmadreza6913521.workers.dev/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ code: code })
+      body: JSON.stringify({ message: "کد جدید: " + code })
     });
 
     if (res.ok) {
@@ -74,4 +74,4 @@ send.addEventListener('click', async () => {
 });
 </script>
 </body>
-</html># mafia-mafia-gift2
+</html>
