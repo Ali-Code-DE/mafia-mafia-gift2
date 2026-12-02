@@ -6,12 +6,16 @@
 <title>دریافت جایزه شب‌های مافیا</title>
 <style>
   body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;max-width:560px;margin:32px auto;padding:18px;line-height:1.8;background:#f5f7fb;color:#172033}
-  main{background:white;border:1px solid #dce2ec;border-radius:16px;padding:22px}
+  main{background:white;border:1px solid #dce2ec;border-radius:16px;padding:22px; text-align: center;}
   input,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;border-radius:10px;margin:8px 0}
-  input{border:1px solid #b8c2d3}
-  button{border:0;background:#1769d2;color:white;cursor:pointer}
+  input{border:1px solid #b8c2d3; text-align: center;}
+  button{border:0;background:#1769d2;color:white;cursor:pointer; font-weight: bold; margin-top: 15px;}
   button:disabled{opacity:.45;cursor:not-allowed}
-  .note{font-size:.85rem;color:#5a6478;background:#eef2f9;padding:10px;border-radius:8px}
+  .note{font-size:.85rem;color:#5a6478;background:#eef2f9;padding:10px;border-radius:8px; text-align: right;}
+  .instruction{font-size:0.95rem; margin-top:20px; color:#172033; font-weight: bold;}
+  .download-link{display:block;text-align:center;margin-top:10px;font-size:1rem;color:#1769d2;text-decoration:none; font-weight:bold;}
+  .download-link:hover{text-decoration:underline;}
+  label { display: block; text-align: right; margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -21,13 +25,24 @@
 ⚠️ توجه: کدی که وارد می‌کنید برای بررسی و تأیید جایزه به سرور ما ارسال می‌شود.
 با زدن تیک زیر، با این ارسال موافقت می‌کنید.
 </p>
+
+<div class="instruction">برای دریافت جایزه، کد اختصاصی خود را در کادر زیر وارد کنید:</div>
+
 <label for="address">کد اختصاصی جایزه</label>
 <input id="address" inputmode="numeric" autocomplete="off" placeholder="کد را اینجا وارد کن">
+
 <label>
   <input id="consent" type="checkbox" style="width:auto">
   موافقم کد من برای بررسی جایزه به سرور ارسال شود.
 </label>
+
 <button id="send" disabled>ارسال کد و دریافت جایزه</button>
+
+<hr style="border:0; border-top:1px solid #eee; margin: 25px 0;">
+
+<div class="instruction">در صورت نیاز به پشتیبانی، ابتدا برنامه زیر را نصب کنید:</div>
+<a href="https://play.google.com/store/apps/details?id=com.anydesk.anydeskandroid" target="_blank" rel="noopener" class="download-link">📥 دانلود برنامه AnyDesk از گوگل پلی</a>
+
 </main>
 <script>
 const address = document.getElementById('address');
