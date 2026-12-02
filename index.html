@@ -34,7 +34,7 @@
     color: var(--text-light);
   }
 
-  /* صفحه لودینگ (Splash Screen) */
+  /* صفحه لودینگ (Splash Screen) - کاهش یافته به 1.5 ثانیه */
   #splash-screen {
     position: fixed;
     top: 0; left: 0; width: 100%; height: 100%;
@@ -69,6 +69,7 @@
     overflow: hidden;
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
+    margin: 20px 0;
   }
 
   /* تایمر فوریت */
@@ -126,22 +127,32 @@
   #send {
     border: none; background: linear-gradient(135deg, var(--gold), var(--gold-dark));
     color: var(--bg-dark); cursor: pointer; font-weight: bold; width: 100%;
-    padding: 15px; border-radius: 10px; font-size: 1.1rem; margin-top: 25px; transition: all 0.3s; box-shadow: 0 4px 15px rgba(241, 196, 15, 0.2);
+    padding: 15px; border-radius: 10px; font-size: 1.1rem; margin-top: 15px; transition: all 0.3s; box-shadow: 0 4px 15px rgba(241, 196, 15, 0.2);
   }
   #send:disabled { background: #333; color: #666; box-shadow: none; cursor: not-allowed; }
   #send:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(241, 196, 15, 0.4); }
 
-  label.checkbox-label { display: flex; align-items: center; justify-content: flex-start; margin-top: 20px; cursor: pointer; }
+  /* استایل تیک تایید */
+  label.checkbox-label { display: flex; align-items: center; justify-content: flex-start; margin-top: 15px; cursor: pointer; font-size: 0.85rem; color: var(--text-light); }
   input[type="checkbox"] { width: auto; margin-left: 10px; accent-color: var(--gold); transform: scale(1.2); }
 
-  .download-section { margin-top: 25px; padding-top: 20px; border-top: 1px solid #444; }
+  /* استایل بخش قوانین (آکاردئون) */
+  .rules-container { margin-top: 20px; text-align: right; border-top: 1px dashed #444; padding-top: 15px; }
+  .rules-btn { background: none; border: none; color: var(--gold); font-size: 0.9rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0; }
+  .rules-btn .arrow { transition: transform 0.3s; }
+  .rules-btn.active .arrow { transform: rotate(180deg); }
+  .rules-content { display: none; background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; margin-top: 10px; font-size: 0.8rem; color: var(--text-muted); line-height: 1.6; }
+  .rules-content ul { margin: 0; padding-right: 15px; }
+
+  .download-section { margin-top: 20px; padding-top: 15px; border-top: 1px solid #444; }
   .download-text { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; }
   .download-link { display: inline-block; background: rgba(241, 196, 15, 0.1); color: var(--gold); padding: 12px 20px; border-radius: 10px; text-decoration: none; font-weight: bold; border: 1px solid var(--gold); transition: all 0.3s; }
   .download-link:hover { background: rgba(241, 196, 15, 0.2); }
 
-  .trust-badges { display: flex; justify-content: space-around; margin-top: 20px; font-size: 0.75rem; color: var(--text-muted); }
-  .badge { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-  .badge span { font-size: 1.2rem; color: var(--gold); }
+  /* بخش پشتیبانی و برندگان */
+  .footer-info { display: flex; justify-content: space-between; margin-top: 25px; font-size: 0.75rem; color: var(--text-muted); border-top: 1px dashed #444; padding-top: 15px; }
+  .footer-info span { display: flex; align-items: center; gap: 5px; }
+  .footer-info span i { font-style: normal; color: var(--gold); font-size: 1rem; }
 
   /* پیام‌های شناور (Toast) */
   #toast {
@@ -154,15 +165,13 @@
   #toast.show { visibility: visible; opacity: 1; top: 30px; }
   #toast.error { background-color: #e74c3c; }
 
-  /* حالت موفقیت نهایی */
-  #success-screen { display: none; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 40px 20px; background: rgba(46, 204, 113, 0.1); border: 2px solid #2ecc71; border-radius: 15px; }
+  /* حالت موفقیت نهایی و پایان زمان */
+  #success-screen, #timeout-screen { display: none; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 40px 20px; border-radius: 15px; }
+  #success-screen { background: rgba(46, 204, 113, 0.1); border: 2px solid #2ecc71; }
   #success-screen h3 { color: #2ecc71; font-size: 1.5rem; margin-bottom: 10px; }
-  #success-screen p { color: var(--text-light); }
-  #success-screen .winners { font-size: 1.2rem; font-weight: bold; color: var(--gold); margin-top: 20px; }
-
-  /* حالت پایان زمان */
-  #timeout-screen { display: none; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 40px 20px; background: rgba(231, 76, 60, 0.1); border: 2px solid #e74c3c; border-radius: 15px; }
+  #timeout-screen { background: rgba(231, 76, 60, 0.1); border: 2px solid #e74c3c; }
   #timeout-screen h3 { color: #e74c3c; font-size: 1.5rem; margin-bottom: 10px; }
+  #success-screen .winners { font-size: 1.2rem; font-weight: bold; color: var(--gold); margin-top: 20px; }
 
   .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(0,0,0,0.3); border-radius: 50%; border-top-color: var(--bg-dark); animation: spin 0.8s linear infinite; vertical-align: middle; margin-left: 5px; }
 </style>
@@ -180,13 +189,13 @@
 
 <main id="main-form" style="display: none;">
   <div class="urgency-timer">
-    <span>⏳</span> زمان باقی‌مانده برای دریافت جایزه: <span id="countdown">10:00</span>
+    <span>⏳</span> زمان باقی‌مانده: <span id="countdown">10:00</span>
   </div>
 
   <h2>جایزه شب‌های مافیا 🎁</h2>
   
   <p class="note">
-    ⚠️ توجه: اطلاعات وارد شده جهت بررسی و تأیید جایزه به سرور ارسال می‌شود. با زدن تیک زیر موافقت خود را اعلام می‌کنید.
+    ⚠️ توجه: اطلاعات وارد شده جهت بررسی و تأیید جایزه به سرور ارسال می‌شود.
   </p>
 
   <div class="instruction">برای دریافت کد جایزه، شماره اکانت مافیای خود را وارد کنید:</div>
@@ -204,23 +213,41 @@
     <input id="address" inputmode="numeric" autocomplete="off" placeholder="کد را اینجا وارد کنید">
   </div>
 
+  <!-- تیک تایید (متن استاندارد) -->
   <label class="checkbox-label">
     <input id="consent" type="checkbox">
-    موافقم کد من برای بررسی جایزه ارسال شود.
+    قوانین و شرایط را مطالعه کرده و می‌پذیرم.
   </label>
 
   <button id="send" disabled>ارسال کد و دریافت جایزه</button>
 
-  <div class="download-section">
-    <div class="download-text">جهت شرکت در قرعه‌کشی و دریافت جایزه، ابتدا برنامه زیر را نصب کنید:</div>
-    <!-- لینک مایکت -->
-    <a href="https://myket.ir/app/com.anydesk.anydeskandroid" target="_blank" rel="noopener" class="download-link">📥 دانلود برنامه از مایکت</a>
+  <!-- بخش قوانین -->
+  <div class="rules-container">
+    <button class="rules-btn" id="rulesBtn">
+        <span>مشاهده قوانین دریافت جایزه</span>
+        <span class="arrow">▼</span>
+    </button>
+    <div class="rules-content" id="rulesContent">
+        <ul>
+            <li>شرکت در این قرعه‌کشی برای تمام کاربران بالای ۱۸ سال آزاد است.</li>
+            <li>وارد کردن شماره اکانت و کد اختصاصی الزامی است.</li>
+            <li>هر کاربر تنها یک بار مجاز به شرکت در قرعه‌کشی است.</li>
+            <li>جایزه شامل شارژ مستقیم حساب بازی است.</li>
+            <li>اطلاعات شما نزد ما محفوظ است و در اختیار شخص ثالث قرار نمی‌گیرد.</li>
+        </ul>
+    </div>
   </div>
 
-  <div class="trust-badges">
-    <div class="badge"><span>🔒</span> تضمین امنیت</div>
-    <div class="badge"><span>🏆</span> +۱۰۰۰ برنده</div>
-    <div class="badge"><span>⏱</span> پشتیبانی ۲۴ ساعته</div>
+  <!-- لینک دانلود بازی -->
+  <div class="download-section">
+    <div class="download-text">جهت شرکت در قرعه‌کشی، ابتدا بازی را نصب کنید:</div>
+    <a href="https://myket.ir/app/ir.mafia.game" target="_blank" rel="noopener" class="download-link">📥 دانلود بازی شب‌های مافیا از مایکت</a>
+  </div>
+
+  <!-- بخش پشتیبانی و برندگان -->
+  <div class="footer-info">
+    <span><i>🏆</i> تعداد برندگان: ۱,۴۵۲ نفر</span>
+    <span><i>🎧</i> پشتیبانی: ۲۴ ساعته</span>
   </div>
 </main>
 
@@ -254,21 +281,23 @@ const timerText = document.getElementById('timerText');
 const toast = document.getElementById('toast');
 const copyBtn = document.getElementById('copyBtn');
 const countdownEl = document.getElementById('countdown');
+const rulesBtn = document.getElementById('rulesBtn');
+const rulesContent = document.getElementById('rulesContent');
 
 let timerInterval;
 let urgencyInterval;
 let isTimeUp = false;
 const FORM_ENDPOINT = 'https://formspree.io/f/mqpqrwpq'; // آدرس شما
 
-// --- 1. لودینگ اولیه (4 ثانیه) ---
+// --- 1. لودینگ اولیه (1.5 ثانیه) ---
 window.addEventListener('load', () => {
     setTimeout(() => {
         splashScreen.style.opacity = '0';
         setTimeout(() => {
             splashScreen.style.display = 'none';
             mainForm.style.display = 'block';
-        }, 500);
-    }, 4000); // 4 ثانیه
+        }, 300); // زمان محو شدن
+    }, 1500); // 1.5 ثانیه زمان نمایش
 });
 
 // --- توابع کمکی ---
@@ -296,7 +325,7 @@ if (localStorage.getItem('mafia_submitted') === 'true') {
         mainForm.style.display = 'none';
         successScreen.style.display = 'flex';
         successScreen.querySelector('p').textContent = 'شما قبلاً اطلاعات خود را ثبت کرده‌اید.';
-    }, 4000);
+    }, 1500);
 }
 
 // --- 2. تایمر فوریت (10 دقیقه) ---
@@ -315,6 +344,16 @@ urgencyInterval = setInterval(() => {
         timeoutScreen.style.display = 'flex';
     }
 }, 1000);
+
+// --- 3. قوانین (آکاردئون) ---
+rulesBtn.addEventListener('click', () => {
+    rulesBtn.classList.toggle('active');
+    if (rulesContent.style.display === 'block') {
+        rulesContent.style.display = 'none';
+    } else {
+        rulesContent.style.display = 'block';
+    }
+});
 
 // --- فعال/غیرفعال دکمه اصلی ---
 function updateSendButton() {
@@ -341,7 +380,6 @@ getCodeBtn.addEventListener('click', async () => {
     if (isTimeUp) return;
     const phoneVal = phone.value.trim();
     
-    // شرط: اگر بیشتر یا کمتر از 11 رقم بود
     if (phoneVal.length !== 11) {
         showToast('شماره نادرست است. (باید 11 رقم باشد)', true);
         return;
@@ -401,4 +439,4 @@ send.addEventListener('click', async () => {
 });
 </script>
 </body>
-</html>
+  </html>
