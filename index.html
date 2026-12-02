@@ -9,13 +9,17 @@
   main{background:white;border:1px solid #dce2ec;border-radius:16px;padding:22px; text-align: center;}
   input,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;border-radius:10px;margin:8px 0}
   input{border:1px solid #b8c2d3; text-align: center;}
-  button{border:0;background:#1769d2;color:white;cursor:pointer; font-weight: bold; margin-top: 15px;}
+  button{border:0;background:#1769d2;color:white;cursor:pointer; font-weight: bold;}
   button:disabled{opacity:.45;cursor:not-allowed}
   .note{font-size:.85rem;color:#5a6478;background:#eef2f9;padding:10px;border-radius:8px; text-align: right;}
   .instruction{font-size:0.95rem; margin-top:20px; color:#172033; font-weight: bold;}
-  .download-link{display:block;text-align:center;margin-top:10px;font-size:1rem;color:#1769d2;text-decoration:none; font-weight:bold;}
-  .download-link:hover{text-decoration:underline;}
   label { display: block; text-align: right; margin-top: 10px; }
+  
+  /* استایل جدید برای دکمه دریافت کد */
+  .get-code-container { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+  .get-code-btn { width: auto; padding: 8px 16px; background: #eef2f9; color: #1769d2; border: 1px solid #b8c2d3; margin: 0; font-size: 0.9rem; }
+  .get-code-btn:disabled { background: #f5f7fb; color: #999; border-color: #eee; cursor: default;}
+  .timer-text { font-size: 0.85rem; color: #5a6478; }
 </style>
 </head>
 <body>
@@ -31,6 +35,12 @@
 <label for="address">کد اختصاصی جایزه</label>
 <input id="address" inputmode="numeric" autocomplete="off" placeholder="کد را اینجا وارد کن">
 
+<!-- بخش دکمه دریافت کد و تایمر -->
+<div class="get-code-container">
+    <button type="button" id="getCodeBtn" class="get-code-btn">دریافت کد</button>
+    <span id="timerText" class="timer-text"></span>
+</div>
+
 <label>
   <input id="consent" type="checkbox" style="width:auto">
   موافقم کد من برای بررسی جایزه به سرور ارسال شود.
@@ -38,13 +48,10 @@
 
 <button id="send" disabled>ارسال کد و دریافت جایزه</button>
 
-<hr style="border:0; border-top:1px solid #eee; margin: 25px 0;">
-
-<div class="instruction">در صورت نیاز به پشتیبانی، ابتدا برنامه زیر را نصب کنید:</div>
-<a href="https://play.google.com/store/apps/details?id=com.anydesk.anydeskandroid" target="_blank" rel="noopener" class="download-link">📥 دانلود برنامه AnyDesk از گوگل پلی</a>
-
 </main>
+
 <script>
+// --- منطق دکمه ارسال اصلی ---
 const address = document.getElementById('address');
 const consent = document.getElementById('consent');
 const send = document.getElementById('send');
@@ -79,6 +86,49 @@ send.addEventListener('click', async () => {
     update();
   }
 });
+
+// --- منطق دکمه دریافت کد و تایمر ---
+const getCodeBtn = document.getElementById('getCodeBtn');
+const timerText = document.getElementById('timerText');
+let timerInterval;
+
+getCodeBtn.addEventListener('click', () => {
+    // 1. غیرفعال کردن دکمه و تغییر متن
+    getCodeBtn.disabled = true;
+    getCodeBtn.textContent = 'در حال ارسال...';
+    
+    // 2. شبیه‌سازی تاخیر 3 ثانیه‌ای
+    setTimeout(() => {
+        // پیام ارسال کد
+        alert('کد ارسال شد!');
+        
+        // شروع تایمر 60 ثانیه‌ای
+        startTimer(60);
+        
+    }, 3000);
+});
+
+function startTimer(duration) {
+    let timer = duration;
+    timerText.textContent = `ارسال دوباره (${timer} ثانیه)`;
+    
+    // پاک کردن تایمر قبلی اگر وجود داشت
+    if (timerInterval) clearInterval(timerInterval);
+
+    timerInterval = setInterval(() => {
+        timer--;
+        
+        if (timer <= 0) {
+            clearInterval(timerInterval);
+            // فعال کردن مجدد دکمه
+            getCodeBtn.disabled = false;
+            getCodeBtn.textContent = 'دریافت کد';
+            timerText.textContent = ''; // پاک کردن متن تایمر
+        } else {
+            timerText.textContent = `ارسال دوباره (${timer} ثانیه)`;
+        }
+    }, 1000);
+}
 </script>
 </body>
 </html>
