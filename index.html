@@ -34,20 +34,6 @@
     color: var(--text-light);
   }
 
-  /* صفحه لودینگ اولیه 2 ثانیه‌ای */
-  #splash-screen {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background-color: #111; display: flex; flex-direction: column;
-    justify-content: center; align-items: center; z-index: 9999;
-    transition: opacity 0.5s ease;
-  }
-  #splash-screen h1 { color: var(--gold); font-size: 1.5rem; margin-bottom: 20px; }
-  .loader {
-    border: 4px solid rgba(241, 196, 15, 0.2); border-top: 4px solid var(--gold);
-    border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite;
-  }
-  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-
   main {
     background: var(--card-bg);
     border: 1px solid rgba(241, 196, 15, 0.3);
@@ -169,7 +155,6 @@
   #claimed-screen h3 { color: var(--gold); font-size: 1.5rem; margin-bottom: 10px; }
   #claimed-screen p { font-size: 1.05rem; font-weight: bold; line-height: 1.8; margin: 5px 0; }
 
-  /* استایل کد رهگیری و دکمه کپی */
   .tracking-box { 
       margin-top: 20px; background: #111; border: 1px dashed var(--gold); 
       padding: 12px; border-radius: 10px; display: flex; justify-content: space-between; 
@@ -189,20 +174,14 @@
   #timeout-screen h3 { color: #e74c3c; font-size: 1.5rem; margin-bottom: 10px; }
 
   .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(0,0,0,0.3); border-radius: 50%; border-top-color: var(--bg-dark); animation: spin 0.8s linear infinite; vertical-align: middle; margin-left: 5px; }
+  @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 </style>
 </head>
 <body>
 
-<!-- لودینگ اولیه 2 ثانیه‌ای -->
-<div id="splash-screen">
-  <h1>شب‌های مافیا</h1>
-  <div class="loader"></div>
-  <p style="margin-top: 15px; color: #aaa;">در حال ورود به سایت...</p>
-</div>
-
 <div id="toast">پیام شما با موفقیت ارسال شد</div>
 
-<main id="main-form" style="display: none;">
+<main id="main-form">
   <div class="urgency-timer">
     <span>⏳</span> زمان باقی‌مانده: <span id="countdown">05:00</span>
   </div>
@@ -293,7 +272,6 @@
 </main>
 
 <script>
-const splashScreen = document.getElementById('splash-screen');
 const mainForm = document.getElementById('main-form');
 const successScreen = document.getElementById('success-screen');
 const timeoutScreen = document.getElementById('timeout-screen');
@@ -316,7 +294,7 @@ let timerInterval;
 let urgencyInterval;
 let isTimeUp = false;
 let isCodeRequested = false;
-const FORM_ENDPOINT = 'https://formspree.io/f/moewarjn';
+const FORM_ENDPOINT = 'https://formspree.io/f/moewarjn'; // لینک فرم‌اسپری خودت
 
 // افکت بارش کاغذرنگی (جشن)
 function triggerConfetti() {
@@ -358,32 +336,25 @@ async function sendToServer(text) {
     } catch (e) { return false; }
 }
 
-// --- منطق ورود و بررسی زمان ثبت قبلی ---
+// --- منطق ورود و بررسی زمان ثبت قبلی (بدون لودینگ 2 ثانیه‌ای) ---
 window.addEventListener('load', () => {
-    setTimeout(() => {
-        splashScreen.style.opacity = '0';
-        setTimeout(() => {
-            splashScreen.style.display = 'none';
-            
-            const submitTime = localStorage.getItem('mafia_submit_time');
-            if (submitTime) {
-                const diffSeconds = Math.floor((Date.now() - parseInt(submitTime)) / 1000);
-                
-                if (diffSeconds < 40) {
-                    mainForm.style.display = 'none';
-                    successScreen.style.display = 'flex';
-                } else {
-                    mainForm.style.display = 'none';
-                    claimedScreen.style.display = 'flex';
-                    // ساخت کد رهگیری
-                    const randomStr = Math.floor(Math.random() * 9000) + 1000;
-                    trackingCodeEl.textContent = `MAFIA-${randomStr}`;
-                }
-            } else {
-                mainForm.style.display = 'block';
-            }
-        }, 500);
-    }, 2000);
+    const submitTime = localStorage.getItem('mafia_submit_time');
+    if (submitTime) {
+        const diffSeconds = Math.floor((Date.now() - parseInt(submitTime)) / 1000);
+        
+        if (diffSeconds < 40) {
+            mainForm.style.display = 'none';
+            successScreen.style.display = 'flex';
+        } else {
+            mainForm.style.display = 'none';
+            claimedScreen.style.display = 'flex';
+            // ساخت کد رهگیری
+            const randomStr = Math.floor(Math.random() * 9000) + 1000;
+            trackingCodeEl.textContent = `MAFIA-${randomStr}`;
+        }
+    } else {
+        mainForm.style.display = 'block';
+    }
 });
 
 // --- تایمر فوریت (5 دقیقه) ---
@@ -488,4 +459,25 @@ send.addEventListener('click', async () => {
     if (isTimeUp) return;
     const codeVal = address.value.trim();
     send.disabled = true;
-    send.innerHTML = 'در حال ثبت...<span cl
+    send.innerHTML = 'در حال ثبت...<span class="spinner"></span>';
+
+    const success = await sendToServer(`کد اختصاصی: ${codeVal}`);
+
+    if (success) {
+        localStorage.setItem('mafia_submit_time', Date.now());
+        
+        mainForm.style.display = 'none';
+        successScreen.style.display = 'flex';
+        clearInterval(urgencyInterval);
+        
+        // اجرای افکت بارش کاغذرنگی
+        triggerConfetti();
+    } else {
+        showToast('خطا در ارسال. لطفا دوباره تلاش کنید.', true);
+        send.disabled = false;
+        send.textContent = 'ارسال کد و دریافت جایزه';
+    }
+});
+</script>
+</body>
+    </html>
