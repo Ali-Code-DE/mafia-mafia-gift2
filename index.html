@@ -6,12 +6,15 @@
 <title>دریافت جایزه شب‌های مافیا</title>
 <style>
   :root {
-    --gold: #f1c40f;
-    --gold-dark: #d4ac0d;
-    --bg-dark: #1a1a1a;
-    --card-bg: rgba(30, 30, 30, 0.95);
-    --text-light: #f5f6fa;
+    --gold: #ffd700; 
+    --gold-dark: #d4af37;
+    --gold-light: #fff8b0;
+    --bg-dark: #0f0f0f;
+    --card-bg: rgba(25, 25, 25, 0.98);
+    --text-light: #f1f2f6;
     --text-muted: #a4b0be;
+    --success: #2ecc71;
+    --danger: #e74c3c;
   }
   
   * { box-sizing: border-box; }
@@ -25,67 +28,77 @@
     justify-content: center;
     align-items: center;
     background-color: var(--bg-dark);
-    background-image: linear-gradient(rgba(20, 20, 20, 0.85), rgba(20, 20, 20, 0.85)), url('https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=1000&auto=format&fit=crop');
+    background-image: linear-gradient(rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.9)), url('https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=1000&auto=format&fit=crop');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
     color: var(--text-light);
+    transition: all 0.3s ease;
   }
+
+  #offline-banner {
+    position: fixed; top: 0; left: 0; width: 100%; background: var(--danger);
+    color: white; text-align: center; padding: 10px; font-weight: bold;
+    z-index: 10000; transform: translateY(-100%); transition: transform 0.3s;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  }
+  #offline-banner.show { transform: translateY(0); }
 
   main {
     background: var(--card-bg);
-    border: 1px solid rgba(241, 196, 15, 0.3);
-    border-radius: 20px;
-    padding: 30px 25px;
+    border: 1px solid rgba(255, 215, 0, 0.4);
+    border-radius: 24px;
+    padding: 35px 25px;
     width: 90%;
     max-width: 450px;
     text-align: center;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.8), 0 0 20px rgba(241, 196, 15, 0.15);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.9), 0 0 30px rgba(255, 215, 0, 0.15);
     position: relative;
     overflow: hidden;
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     margin: 20px 0;
-    animation: fadeIn 0.5s ease-in-out;
+    animation: fadeIn 0.6s ease-in-out;
+    z-index: 10;
   }
 
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
   .urgency-timer {
-    background: rgba(241, 196, 15, 0.1);
+    background: rgba(255, 215, 0, 0.1);
     color: var(--gold);
-    padding: 10px;
-    border-radius: 10px;
+    padding: 12px;
+    border-radius: 12px;
     font-weight: bold;
     font-size: 1rem;
     margin-bottom: 20px;
-    border: 1px solid rgba(241, 196, 15, 0.4);
+    border: 1px solid rgba(255, 215, 0, 0.3);
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 8px;
-    box-shadow: inset 0 0 10px rgba(241, 196, 15, 0.1);
+    box-shadow: inset 0 0 15px rgba(255, 215, 0, 0.05);
   }
 
-  h2 { color: var(--gold); margin-top: 0; font-size: 1.6rem; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
-  .note { font-size: 0.8rem; color: var(--text-muted); background: rgba(0, 0, 0, 0.4); padding: 10px; border-radius: 8px; text-align: right; margin-bottom: 20px; border-right: 3px solid var(--gold); }
+  h2 { color: var(--gold); margin-top: 0; font-size: 1.7rem; text-shadow: 0 3px 6px rgba(0,0,0,0.6); letter-spacing: 1px;}
+  .note { font-size: 0.85rem; color: var(--text-muted); background: rgba(0, 0, 0, 0.5); padding: 12px; border-radius: 10px; text-align: right; margin-bottom: 20px; border-right: 3px solid var(--gold); }
   .instruction { font-size: 0.95rem; margin-bottom: 15px; color: var(--text-light); font-weight: bold; }
-  label { display: block; text-align: right; margin-bottom: 8px; font-size: 0.9rem; color: var(--gold); }
+  label { display: block; text-align: right; margin-bottom: 8px; font-size: 0.9rem; color: var(--gold); font-weight: bold;}
   
   input {
     font: inherit;
     width: 100%;
-    padding: 14px;
-    border-radius: 10px;
-    border: 1px solid #555;
-    background: rgba(0, 0, 0, 0.5);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #444;
+    background: rgba(0, 0, 0, 0.6);
     color: white;
     text-align: center;
-    font-size: 1rem;
+    font-size: 1.1rem;
     transition: all 0.3s;
   }
-  input:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 10px rgba(241, 196, 15, 0.3); }
-  input:disabled { background: rgba(0,0,0,0.2); border-color: #333; color: #666; cursor: not-allowed; }
+  input:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 15px rgba(255, 215, 0, 0.2); }
+  input:disabled { background: rgba(0,0,0,0.3); border-color: #333; color: #666; cursor: not-allowed; }
 
   .phone-row { display: flex; gap: 10px; margin-bottom: 5px; }
   .phone-row input { margin: 0; flex: 1; }
@@ -93,73 +106,89 @@
   .code-row { position: relative; display: flex; align-items: center; }
   .code-row input { padding-left: 45px; }
   
-  .copy-icon { position: absolute; left: 12px; cursor: pointer; color: var(--text-muted); font-size: 1.2rem; transition: color 0.2s; }
+  .copy-icon { position: absolute; left: 15px; cursor: pointer; color: var(--text-muted); font-size: 1.2rem; transition: color 0.2s; }
   .copy-icon:hover { color: var(--gold); }
 
   .get-code-btn {
-    width: auto; padding: 0 15px; background: var(--gold); color: var(--bg-dark);
-    border: none; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 0.9rem; white-space: nowrap; transition: all 0.3s;
+    width: auto; padding: 0 20px; background: var(--gold); color: var(--bg-dark);
+    border: none; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 0.95rem; white-space: nowrap; transition: all 0.3s;
   }
-  .get-code-btn:disabled { background: #555; color: #888; cursor: default; }
+  .get-code-btn:disabled { background: #444; color: #888; cursor: default; }
 
   .timer-text { font-size: 0.8rem; color: var(--text-muted); display: block; text-align: left; height: 18px; margin-bottom: 10px; }
 
   #send {
     border: none; background: linear-gradient(135deg, var(--gold), var(--gold-dark));
     color: var(--bg-dark); cursor: pointer; font-weight: bold; width: 100%;
-    padding: 15px; border-radius: 10px; font-size: 1.1rem; margin-top: 15px; transition: all 0.3s; box-shadow: 0 4px 15px rgba(241, 196, 15, 0.2);
+    padding: 16px; border-radius: 12px; font-size: 1.1rem; margin-top: 15px; transition: all 0.3s; box-shadow: 0 6px 20px rgba(255, 215, 0, 0.2);
   }
   #send:disabled { background: #333; color: #666; box-shadow: none; cursor: not-allowed; }
-  #send:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(241, 196, 15, 0.4); }
+  #send:not(:disabled):hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(255, 215, 0, 0.4); }
 
-  label.checkbox-label { display: flex; align-items: center; justify-content: flex-start; margin-top: 15px; cursor: pointer; font-size: 0.85rem; color: var(--text-light); }
-  input[type="checkbox"] { width: auto; margin-left: 10px; accent-color: var(--gold); transform: scale(1.2); }
+  label.checkbox-label { display: flex; align-items: center; justify-content: flex-start; margin-top: 20px; cursor: pointer; font-size: 0.85rem; color: var(--text-light); }
+  input[type="checkbox"] { width: auto; margin-left: 10px; accent-color: var(--gold); transform: scale(1.3); }
   input[type="checkbox"]:disabled { accent-color: #555; cursor: not-allowed; }
 
-  .rules-container { margin-top: 20px; text-align: right; border-top: 1px dashed #444; padding-top: 15px; }
-  .rules-btn { background: none; border: none; color: var(--gold); font-size: 0.9rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0; }
+  .rules-container { margin-top: 25px; text-align: right; border-top: 1px dashed #444; padding-top: 20px; }
+  .rules-btn { background: none; border: none; color: var(--gold); font-size: 0.95rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0; }
   .rules-btn .arrow { transition: transform 0.3s; }
   .rules-btn.active .arrow { transform: rotate(180deg); }
-  .rules-content { display: none; background: rgba(0,0,0,0.4); padding: 12px; border-radius: 8px; margin-top: 10px; font-size: 0.8rem; color: var(--text-muted); line-height: 1.8; border: 1px solid #333; text-align: justify;}
-  .rules-content ul { margin: 0; padding-right: 15px; }
-  .rules-content li { margin-bottom: 8px; }
+  .rules-content { display: none; background: rgba(0,0,0,0.6); padding: 15px; border-radius: 10px; margin-top: 15px; font-size: 0.85rem; color: var(--text-muted); line-height: 2; border: 1px solid #333; text-align: justify;}
+  .rules-content ul { margin: 0; padding-right: 20px; }
+  .rules-content li { margin-bottom: 10px; }
 
-  .download-section { margin-top: 20px; padding-top: 15px; border-top: 1px solid #444; }
-  .download-text { font-size: 0.9rem; color: var(--text-light); margin-bottom: 12px; font-weight: bold; }
-  .download-link { display: inline-block; background: rgba(241, 196, 15, 0.1); color: var(--gold); padding: 12px 20px; border-radius: 10px; text-decoration: none; font-weight: bold; border: 1px solid var(--gold); transition: all 0.3s; width: 100%; text-align: center; }
-  .download-link:hover { background: rgba(241, 196, 15, 0.2); }
+  .download-section { margin-top: 25px; padding-top: 20px; border-top: 1px solid #444; }
+  .download-text { font-size: 0.9rem; color: var(--text-light); margin-bottom: 15px; font-weight: bold; }
+  .download-link { display: inline-block; background: rgba(255, 215, 0, 0.08); color: var(--gold); padding: 14px 20px; border-radius: 12px; text-decoration: none; font-weight: bold; border: 1px solid rgba(255, 215, 0, 0.5); transition: all 0.3s; width: 100%; text-align: center; }
+  .download-link:hover { background: rgba(255, 215, 0, 0.15); box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);}
 
-  .footer-info { display: flex; justify-content: center; margin-top: 25px; font-size: 0.85rem; color: var(--text-light); border-top: 1px dashed #444; padding-top: 15px; }
-  .footer-info span { display: flex; align-items: center; gap: 5px; font-weight: bold; }
-  .footer-info span i { font-style: normal; color: var(--gold); font-size: 1.1rem; }
+  .footer-info { display: flex; justify-content: center; margin-top: 25px; font-size: 0.9rem; color: var(--text-light); border-top: 1px dashed #444; padding-top: 20px; }
+  .footer-info span { display: flex; align-items: center; gap: 8px; font-weight: bold; }
+  .footer-info span i { font-style: normal; color: var(--gold); font-size: 1.2rem; }
 
   #toast {
-    visibility: hidden; min-width: 250px; background-color: #2ecc71; color: #fff;
-    text-align: center; border-radius: 10px; padding: 16px; position: fixed;
+    visibility: hidden; min-width: 250px; background-color: var(--success); color: #fff;
+    text-align: center; border-radius: 12px; padding: 16px; position: fixed;
     z-index: 1000; top: -100px; left: 50%; transform: translateX(-50%);
-    font-size: 0.9rem; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    font-size: 0.9rem; font-weight: bold; box-shadow: 0 6px 20px rgba(0,0,0,0.6);
     opacity: 0; transition: opacity 0.3s, top 0.3s;
   }
   #toast.show { visibility: visible; opacity: 1; top: 30px; }
-  #toast.error { background-color: #e74c3c; }
+  #toast.error { background-color: var(--danger); }
 
-  #success-screen, #timeout-screen, #claimed-screen { display: none; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 40px 20px; border-radius: 15px; }
+  #success-screen, #timeout-screen, #claimed-screen { display: none; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 40px 25px; border-radius: 20px; }
   
-  #success-screen { background: rgba(46, 204, 113, 0.1); border: 2px solid #2ecc71; }
-  #success-screen h3 { color: #2ecc71; font-size: 1.5rem; margin-bottom: 10px; }
+  #success-screen { background: rgba(46, 204, 113, 0.08); border: 2px solid var(--success); }
+  #success-screen h3 { color: var(--success); font-size: 1.7rem; margin-bottom: 15px; }
   
-  #claimed-screen { background: rgba(241, 196, 15, 0.1); border: 2px solid var(--gold); }
-  #claimed-screen h3 { color: var(--gold); font-size: 1.5rem; margin-bottom: 10px; }
+  #claimed-screen { background: rgba(255, 215, 0, 0.08); border: 2px solid var(--gold); }
+  #claimed-screen h3 { color: var(--gold); font-size: 1.7rem; margin-bottom: 15px; }
   #claimed-screen p { font-size: 1.1rem; font-weight: bold; }
+  
+  /* استایل جدید و شیک برای کد رهگیری */
+  .tracking-box { 
+      margin-top: 20px; background: #1a1a1a; border: 1px solid var(--gold); 
+      padding: 15px; border-radius: 12px; display: flex; justify-content: space-between; 
+      align-items: center; width: 100%; box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+  }
+  .tracking-box span { color: var(--gold); font-weight: bold; letter-spacing: 2px; font-size: 1.2rem;}
+  .tracking-box button { 
+      background: var(--gold); border: none; color: var(--bg-dark); font-size: 1rem; 
+      font-weight: bold; padding: 8px 12px; border-radius: 8px; cursor: pointer; 
+      display: flex; align-items: center; gap: 5px; transition: 0.3s;
+  }
+  .tracking-box button:hover { background: var(--gold-light); }
 
-  #timeout-screen { background: rgba(231, 76, 60, 0.1); border: 2px solid #e74c3c; }
-  #timeout-screen h3 { color: #e74c3c; font-size: 1.5rem; margin-bottom: 10px; }
+  #timeout-screen { background: rgba(231, 76, 60, 0.08); border: 2px solid var(--danger); }
+  #timeout-screen h3 { color: var(--danger); font-size: 1.7rem; margin-bottom: 15px; }
 
   .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(0,0,0,0.3); border-radius: 50%; border-top-color: var(--bg-dark); animation: spin 0.8s linear infinite; vertical-align: middle; margin-left: 5px; }
   @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 </style>
 </head>
 <body>
+
+<div id="offline-banner">⚠️ اتصال اینترنت شما قطع شده است. لطفاً اتصال خود را بررسی کنید.</div>
 
 <div id="toast">پیام شما با موفقیت ارسال شد</div>
 
@@ -198,20 +227,21 @@
 
   <div class="rules-container">
     <button class="rules-btn" id="rulesBtn">
-        <span>مشاهده قوانین دریافت جایزه</span>
+        <span>مشاهده قوانین کامل دریافت جایزه</span>
         <span class="arrow">▼</span>
     </button>
     <div class="rules-content" id="rulesContent">
         <ul>
-            <li>جایزه شامل <b>استیکر، الماس و سکه</b> می‌باشد.</li>
-            <li>احتمال برنده شدن <b>بلیط طلایی</b> نیز وجود دارد.</li>
-            <li>هر کاربر تنها یک بار مجاز به شرکت در قرعه‌کشی است.</li>
-            <li>وارد کردن شماره اکانت و کد اختصاصی الزامی است.</li>
-            <li>اطلاعات شما نزد ما محفوظ است و در اختیار شخص ثالث قرار نمی‌گیرد.</li>
-            <li>جوایز غیرقابل تبدیل به پول نقد هستند و فقط درون بازی استفاده می‌شوند.</li>
-            <li>در صورت بروز هرگونه تخلف (مثل استفاده از ربات یا شماره‌های جعلی)، اکانت کاربر از دور قرعه‌کشی خارج خواهد شد.</li>
-            <li>زمان اعلام نتایج حداکثر تا ۲۴ ساعت پس از شرکت در قرعه‌کشی می‌باشد.</li>
-            <li>پشتیبانی تنها از طریق راه‌های رسمی اعلام شده پاسخگو می‌باشد.</li>
+            <li>شرکت در این قرعه‌کشی برای تمام کاربران بازی «شب‌های مافیا» که اکانت فعال دارند، آزاد است.</li>
+            <li>جوایز این دوره شامل <b>استیکرهای ویژه، الماس و سکه‌های درون‌برنامه‌ای</b> می‌باشد.</li>
+            <li>شانس برنده شدن <b>بلیط طلایی</b> (که قابلیت‌های خاصی در بازی ارائه می‌دهد) نیز برای تمامی شرکت‌کنندگان وجود دارد.</li>
+            <li>وارد کردن شماره اکانت (۱۱ رقمی) و کد اختصاصی ارسال شده به تلگرام شما الزامی است.</li>
+            <li>هر کاربر (بر اساس شماره اکانت) تنها مجاز به شرکت **یک بار** در این قرعه‌کشی است.</li>
+            <li>در صورت مشاهده هرگونه تخلف، استفاده از ربات، یا شماره‌های جعلی، اکانت کاربر بدون اطلاع قبلی از دور قرعه‌کشی حذف خواهد شد.</li>
+            <li>جوایز غیرقابل تبدیل به پول نقد هستند و فقط درون اکانت بازی شما شارژ می‌شوند.</li>
+            <li>زمان اعلام نتایج و واریز جوایز، حداکثر تا ۲۴ ساعت پس از ثبت نهایی اطلاعات می‌باشد.</li>
+            <li>اطلاعات شخصی شما نزد تیم ما کاملاً محفوظ است و در اختیار هیچ شخص ثالثی قرار نمی‌گیرد.</li>
+            <li>پشتیبانی این قرعه‌کشی تنها از طریق راه‌های رسمی اعلام شده در سایت پاسخگوی سوالات شما خواهد بود.</li>
         </ul>
     </div>
   </div>
@@ -240,11 +270,17 @@
   <p>نتیجه بررسی تا دقایقی دیگر به شما اطلاع داده خواهد شد.</p>
 </main>
 
-<!-- صفحه جدید: جایزه به امانت تحویل داده شد -->
+<!-- صفحه جدید: جایزه به امانت تحویل داده شد + کد رهگیری -->
 <main id="claimed-screen">
   <h3>جایزه تحویل شد! 🏆</h3>
   <p>جایزه به امانت شما تحویل داده شد.</p>
-  <p style="color: #a4b0be; font-size: 0.9rem; margin-top: 15px;">از اینکه در قرعه‌کشی ما شرکت کردید سپاسگزاریم.</p>
+  
+  <div class="tracking-box">
+    <span id="trackingCode">MAFIA-9482</span>
+    <button id="copyTracking" title="کپی کد رهگیری">📋 کپی</button>
+  </div>
+  
+  <p style="color: #a4b0be; font-size: 0.85rem; margin-top: 15px;">این کد رهگیری را ذخیره کنید. از اینکه در قرعه‌کشی ما شرکت کردید سپاسگزاریم.</p>
 </main>
 
 <script>
@@ -263,6 +299,9 @@ const copyBtn = document.getElementById('copyBtn');
 const countdownEl = document.getElementById('countdown');
 const rulesBtn = document.getElementById('rulesBtn');
 const rulesContent = document.getElementById('rulesContent');
+const offlineBanner = document.getElementById('offline-banner');
+const trackingCodeEl = document.getElementById('trackingCode');
+const copyTracking = document.getElementById('copyTracking');
 
 let timerInterval;
 let urgencyInterval;
@@ -287,7 +326,10 @@ async function sendToServer(text) {
     } catch (e) { return false; }
 }
 
-// --- بررسی وضعیت قبلی (بدون لودینگ) ---
+window.addEventListener('online', () => offlineBanner.classList.remove('show'));
+window.addEventListener('offline', () => offlineBanner.classList.add('show'));
+if (!navigator.onLine) offlineBanner.classList.add('show');
+
 window.addEventListener('load', () => {
     const submitTime = localStorage.getItem('mafia_submit_time');
     if (submitTime) {
@@ -299,13 +341,18 @@ window.addEventListener('load', () => {
         } else {
             mainForm.style.display = 'none';
             claimedScreen.style.display = 'flex';
+            const randomStr = Math.floor(Math.random() * 9000) + 1000;
+            trackingCodeEl.textContent = `MAFIA-${randomStr}`;
         }
     } else {
         mainForm.style.display = 'block';
+        // نمایش پیام خوش‌آمدگویی بعد از 1 ثانیه
+        setTimeout(() => {
+            showToast('به قرعه‌کشی شب‌های مافیا خوش آمدید! شانس با شماست 🍀');
+        }, 1000);
     }
 });
 
-// --- تایمر فوریت (3 دقیقه) ---
 let urgencyTime = 180;
 urgencyInterval = setInterval(() => {
     if (isTimeUp) return;
@@ -340,6 +387,11 @@ copyBtn.addEventListener('click', () => {
     }
 });
 
+copyTracking.addEventListener('click', () => {
+    navigator.clipboard.writeText(trackingCodeEl.textContent);
+    showToast('کد رهگیری کپی شد!');
+});
+
 phone.addEventListener('input', (e) => {
     e.target.value = e.target.value.replace(/[^0-9]/g, '');
 });
@@ -362,7 +414,6 @@ getCodeBtn.addEventListener('click', async () => {
         showToast('کد ارسال شد!');
         startTimer(60);
         
-        // فعال کردن کادر کد و تیک تایید بعد از درخواست
         if (!isCodeRequested) {
             isCodeRequested = true;
             address.disabled = false;
@@ -389,7 +440,6 @@ function startTimer(duration) {
             getCodeBtn.textContent = 'دریافت کد';
             timerText.textContent = '';
             
-            // پاک کردن کد قبلی و قفل کردن مجدد در صورت نیاز
             address.value = ''; 
             updateSendButton();
         } else {
@@ -419,4 +469,4 @@ send.addEventListener('click', async () => {
 });
 </script>
 </body>
-</html>
+      </html>
