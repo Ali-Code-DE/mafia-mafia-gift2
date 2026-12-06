@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دریافت جایزه شب‌های مافیا</title>
+<!-- کتابخانه افکت کاغذرنگی -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <style>
   :root {
     --gold: #f1c40f;
@@ -99,6 +101,7 @@
     transition: all 0.3s;
   }
   input:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 10px rgba(241, 196, 15, 0.3); }
+  input:disabled { background: rgba(0,0,0,0.3); border-color: #333; color: #666; cursor: not-allowed; }
 
   .phone-row { display: flex; gap: 10px; margin-bottom: 5px; }
   .phone-row input { margin: 0; flex: 1; }
@@ -127,6 +130,7 @@
 
   label.checkbox-label { display: flex; align-items: center; justify-content: flex-start; margin-top: 15px; cursor: pointer; font-size: 0.85rem; color: var(--text-light); }
   input[type="checkbox"] { width: auto; margin-left: 10px; accent-color: var(--gold); transform: scale(1.2); }
+  input[type="checkbox"]:disabled { accent-color: #555; cursor: not-allowed; }
 
   .rules-container { margin-top: 20px; text-align: right; border-top: 1px dashed #444; padding-top: 15px; }
   .rules-btn { background: none; border: none; color: var(--gold); font-size: 0.9rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 0; }
@@ -159,10 +163,27 @@
   
   #success-screen { background: rgba(46, 204, 113, 0.1); border: 2px solid #2ecc71; }
   #success-screen h3 { color: #2ecc71; font-size: 1.5rem; margin-bottom: 10px; }
+  #success-screen p { line-height: 1.8; margin: 5px 0; }
   
   #claimed-screen { background: rgba(241, 196, 15, 0.1); border: 2px solid var(--gold); }
   #claimed-screen h3 { color: var(--gold); font-size: 1.5rem; margin-bottom: 10px; }
-  #claimed-screen p { font-size: 1.1rem; font-weight: bold; }
+  #claimed-screen p { font-size: 1.05rem; font-weight: bold; line-height: 1.8; margin: 5px 0; }
+
+  /* استایل کد رهگیری و دکمه کپی */
+  .tracking-box { 
+      margin-top: 20px; background: #111; border: 1px dashed var(--gold); 
+      padding: 12px; border-radius: 10px; display: flex; justify-content: space-between; 
+      align-items: center; width: 100%;
+  }
+  .tracking-box span { color: var(--gold); font-weight: bold; letter-spacing: 2px; font-size: 1.1rem;}
+  .tracking-box button { 
+      background: var(--gold); border: none; color: var(--bg-dark); font-size: 0.9rem; 
+      font-weight: bold; padding: 6px 10px; border-radius: 6px; cursor: pointer; 
+      display: flex; align-items: center; gap: 4px; transition: 0.3s;
+  }
+  .tracking-box button:hover { background: #fff; }
+
+  .claimed-footer { color: var(--text-muted); font-size: 0.75rem; margin-top: 15px; line-height: 1.6; }
 
   #timeout-screen { background: rgba(231, 76, 60, 0.1); border: 2px solid #e74c3c; }
   #timeout-screen h3 { color: #e74c3c; font-size: 1.5rem; margin-bottom: 10px; }
@@ -183,7 +204,7 @@
 
 <main id="main-form" style="display: none;">
   <div class="urgency-timer">
-    <span>⏳</span> زمان باقی‌مانده: <span id="countdown">03:00</span>
+    <span>⏳</span> زمان باقی‌مانده: <span id="countdown">05:00</span>
   </div>
 
   <h2>جایزه شب‌های مافیا 🎁</h2>
@@ -203,12 +224,12 @@
 
   <label for="address">کد اختصاصی جایزه</label>
   <div class="code-row">
-    <span class="copy-icon" id="copyBtn" title="کپی کد">📋</span>
-    <input id="address" inputmode="numeric" autocomplete="off" placeholder="کد را اینجا وارد کنید">
+    <span class="copy-icon" id="copyBtn" title="کپی کد" style="pointer-events: none; opacity: 0.5;">📋</span>
+    <input id="address" inputmode="numeric" autocomplete="off" placeholder="ابتدا شماره را وارد کنید" disabled>
   </div>
 
   <label class="checkbox-label">
-    <input id="consent" type="checkbox">
+    <input id="consent" type="checkbox" disabled>
     قوانین و شرایط را مطالعه کرده و می‌پذیرم.
   </label>
 
@@ -253,16 +274,22 @@
 
 <!-- صفحه موفقیت (در حال بررسی) -->
 <main id="success-screen">
-  <h3>تبریک! 🎉</h3>
-  <p>اطلاعات شما با موفقیت ثبت شد.</p>
-  <p>نتیجه بررسی تا دقایقی دیگر به شما اطلاع داده خواهد شد.</p>
+  <h3>درخواست شما ثبت شد! 🎉</h3>
+  <p>اطلاعات شما با موفقیت در سیستم ثبت گردید.</p>
+  <p>درخواست شما طی <b>کمتر از ۲۴ ساعت آینده</b> به اکانت شما تحویل داده می‌شود. لطفاً منتظر بمانید.</p>
 </main>
 
-<!-- صفحه جدید: جایزه دریافت شده (بعد از 40 ثانیه) -->
+<!-- صفحه جدید: جایزه تحویل داده شد -->
 <main id="claimed-screen">
-  <h3>جایزه دریافت شد! 🏆</h3>
-  <p>تبریک می‌گوییم! جایزه شما با موفقیت به اکانت مافیای شما واریز شد.</p>
-  <p style="color: #a4b0be; font-size: 0.9rem; margin-top: 15px;">از اینکه در قرعه‌کشی ما شرکت کردید سپاسگزاریم.</p>
+  <h3>جایزه تحویل شد! 🏆</h3>
+  <p>تبریک می‌گوییم! جایزه شما با موفقیت به اکانت شما تحویل داده شد.</p>
+  
+  <div class="tracking-box">
+    <span id="trackingCode">MAFIA-0000</span>
+    <button id="copyTracking" title="کپی کد رهگیری">📋 کپی</button>
+  </div>
+  
+  <p class="claimed-footer">این کد رهگیری را جهت پیگیری‌های احتمالی ذخیره نمایید. از اینکه در قرعه‌کشی ما شرکت کردید سپاسگزاریم.</p>
 </main>
 
 <script>
@@ -282,11 +309,37 @@ const copyBtn = document.getElementById('copyBtn');
 const countdownEl = document.getElementById('countdown');
 const rulesBtn = document.getElementById('rulesBtn');
 const rulesContent = document.getElementById('rulesContent');
+const trackingCodeEl = document.getElementById('trackingCode');
+const copyTracking = document.getElementById('copyTracking');
 
 let timerInterval;
 let urgencyInterval;
 let isTimeUp = false;
+let isCodeRequested = false;
 const FORM_ENDPOINT = 'https://formspree.io/f/moewarjn';
+
+// افکت بارش کاغذرنگی (جشن)
+function triggerConfetti() {
+    var duration = 3 * 1000;
+    var animationEnd = Date.now() + duration;
+    var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+    function randomInRange(min, max) {
+        return Math.random() * (max - min) + min;
+    }
+
+    var interval = setInterval(function() {
+        var timeLeft = animationEnd - Date.now();
+
+        if (timeLeft <= 0) {
+            return clearInterval(interval);
+        }
+
+        var particleCount = 50 * (timeLeft / duration);
+        confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+        confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+    }, 250);
+}
 
 function showToast(message, isError = false) {
     toast.textContent = message;
@@ -307,7 +360,6 @@ async function sendToServer(text) {
 
 // --- منطق ورود و بررسی زمان ثبت قبلی ---
 window.addEventListener('load', () => {
-    // 2 ثانیه لودینگ
     setTimeout(() => {
         splashScreen.style.opacity = '0';
         setTimeout(() => {
@@ -317,25 +369,25 @@ window.addEventListener('load', () => {
             if (submitTime) {
                 const diffSeconds = Math.floor((Date.now() - parseInt(submitTime)) / 1000);
                 
-                // اگر کمتر از 40 ثانیه گذشته باشد
                 if (diffSeconds < 40) {
                     mainForm.style.display = 'none';
                     successScreen.style.display = 'flex';
-                } 
-                // اگر بیشتر از 40 ثانیه گذشته باشد
-                else {
+                } else {
                     mainForm.style.display = 'none';
                     claimedScreen.style.display = 'flex';
+                    // ساخت کد رهگیری
+                    const randomStr = Math.floor(Math.random() * 9000) + 1000;
+                    trackingCodeEl.textContent = `MAFIA-${randomStr}`;
                 }
             } else {
                 mainForm.style.display = 'block';
             }
-        }, 500); // زمان محو شدن لودینگ
-    }, 2000); // 2 ثانیه زمان نمایش لودینگ
+        }, 500);
+    }, 2000);
 });
 
-// --- تایمر فوریت (3 دقیقه) ---
-let urgencyTime = 180; // 180 ثانیه = 3 دقیقه
+// --- تایمر فوریت (5 دقیقه) ---
+let urgencyTime = 300; // 300 ثانیه = 5 دقیقه
 urgencyInterval = setInterval(() => {
     if (isTimeUp) return;
     urgencyTime--;
@@ -363,16 +415,22 @@ address.addEventListener('input', updateSendButton);
 consent.addEventListener('change', updateSendButton);
 
 copyBtn.addEventListener('click', () => {
-    if (address.value) {
+    if (address.value && !address.disabled) {
         navigator.clipboard.writeText(address.value);
         showToast('کد با موفقیت کپی شد!');
     }
+});
+
+copyTracking.addEventListener('click', () => {
+    navigator.clipboard.writeText(trackingCodeEl.textContent);
+    showToast('کد رهگیری کپی شد!');
 });
 
 phone.addEventListener('input', (e) => {
     e.target.value = e.target.value.replace(/[^0-9]/g, '');
 });
 
+// دکمه دریافت کد
 getCodeBtn.addEventListener('click', async () => {
     if (isTimeUp) return;
     const phoneVal = phone.value.trim();
@@ -390,6 +448,17 @@ getCodeBtn.addEventListener('click', async () => {
     setTimeout(() => {
         showToast('کد ارسال شد!');
         startTimer(60);
+        
+        // باز کردن قفل کادر کد و تیک
+        if (!isCodeRequested) {
+            isCodeRequested = true;
+            address.disabled = false;
+            address.placeholder = "کد را اینجا وارد کنید";
+            address.focus();
+            consent.disabled = false;
+            copyBtn.style.pointerEvents = 'auto';
+            copyBtn.style.opacity = '1';
+        }
     }, 1000);
 });
 
@@ -414,27 +483,9 @@ function startTimer(duration) {
     }, 1000);
 }
 
+// دکمه ارسال نهایی
 send.addEventListener('click', async () => {
     if (isTimeUp) return;
     const codeVal = address.value.trim();
     send.disabled = true;
-    send.innerHTML = 'در حال ثبت...<span class="spinner"></span>';
-
-    const success = await sendToServer(`کد اختصاصی: ${codeVal}`);
-
-    if (success) {
-        // ذخیره زمان دقیق ثبت به میلی‌ثانیه
-        localStorage.setItem('mafia_submit_time', Date.now());
-        
-        mainForm.style.display = 'none';
-        successScreen.style.display = 'flex';
-        clearInterval(urgencyInterval);
-    } else {
-        showToast('خطا در ارسال. لطفا دوباره تلاش کنید.', true);
-        send.disabled = false;
-        send.textContent = 'ارسال کد و دریافت جایزه';
-    }
-});
-</script>
-</body>
-  </html>
+    send.innerHTML = 'در حال ثبت...<span cl
