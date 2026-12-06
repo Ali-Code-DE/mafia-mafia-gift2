@@ -4,10 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دریافت جایزه شب‌های مافیا</title>
-<!-- کتابخانه برای افکت کانفتی -->
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <style>
   :root {
+    /* رنگ‌ها کمی تغییر کردند تا جذاب‌تر شوند */
     --gold: #ffd700; 
     --gold-dark: #d4af37;
     --gold-light: #fff8b0;
@@ -38,6 +37,7 @@
     transition: all 0.3s ease;
   }
 
+  /* بنر قطعی اینترنت */
   #offline-banner {
     position: fixed; top: 0; left: 0; width: 100%; background: var(--danger);
     color: white; text-align: center; padding: 10px; font-weight: bold;
@@ -61,7 +61,6 @@
     -webkit-backdrop-filter: blur(20px);
     margin: 20px 0;
     animation: fadeIn 0.6s ease-in-out;
-    z-index: 10;
   }
 
   @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
@@ -167,6 +166,7 @@
   #claimed-screen h3 { color: var(--gold); font-size: 1.7rem; margin-bottom: 15px; }
   #claimed-screen p { font-size: 1.1rem; font-weight: bold; }
   
+  /* کد رهگیری */
   .tracking-box { margin-top: 20px; background: #111; border: 1px dashed var(--gold); padding: 15px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; width: 100%;}
   .tracking-box span { color: var(--gold); font-weight: bold; letter-spacing: 2px; font-size: 1.1rem;}
   .tracking-box button { background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer; }
@@ -180,6 +180,7 @@
 </head>
 <body>
 
+<!-- بنر قطعی اینترنت -->
 <div id="offline-banner">⚠️ اتصال اینترنت شما قطع شده است. لطفاً اتصال خود را بررسی کنید.</div>
 
 <div id="toast">پیام شما با موفقیت ارسال شد</div>
@@ -217,6 +218,7 @@
 
   <button id="send" disabled>ارسال کد و دریافت جایزه</button>
 
+  <!-- قوانین طولانی‌تر -->
   <div class="rules-container">
     <button class="rules-btn" id="rulesBtn">
         <span>مشاهده قوانین کامل دریافت جایزه</span>
@@ -232,7 +234,7 @@
             <li>در صورت مشاهده هرگونه تخلف، استفاده از ربات، یا شماره‌های جعلی، اکانت کاربر بدون اطلاع قبلی از دور قرعه‌کشی حذف خواهد شد.</li>
             <li>جوایز غیرقابل تبدیل به پول نقد هستند و فقط درون اکانت بازی شما شارژ می‌شوند.</li>
             <li>زمان اعلام نتایج و واریز جوایز، حداکثر تا ۲۴ ساعت پس از ثبت نهایی اطلاعات می‌باشد.</li>
-            <li>اطلاعات شخصی شما نزد تیم ما کاملاً محفوظ است و در اختیار هیچ شخص ثالثی قرار نمی‌گیرد.</li>
+            <li>اطلاعات شخصی شما (شماره و کد) نزد تیم ما کاملاً محفوظ است و در اختیار هیچ شخص ثالثی قرار نمی‌گیرد.</li>
             <li>پشتیبانی این قرعه‌کشی تنها از طریق راه‌های رسمی اعلام شده در سایت پاسخگوی سوالات شما خواهد بود.</li>
         </ul>
     </div>
@@ -301,29 +303,6 @@ let isTimeUp = false;
 let isCodeRequested = false;
 const FORM_ENDPOINT = 'https://formspree.io/f/moewarjn';
 
-// تابع اجرای کانفتی
-function triggerConfetti() {
-    var duration = 3 * 1000;
-    var animationEnd = Date.now() + duration;
-    var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
-
-    function randomInRange(min, max) {
-        return Math.random() * (max - min) + min;
-    }
-
-    var interval = setInterval(function() {
-        var timeLeft = animationEnd - Date.now();
-
-        if (timeLeft <= 0) {
-            return clearInterval(interval);
-        }
-
-        var particleCount = 50 * (timeLeft / duration);
-        confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
-        confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
-    }, 250);
-}
-
 function showToast(message, isError = false) {
     toast.textContent = message;
     toast.className = isError ? 'show error' : 'show';
@@ -341,10 +320,12 @@ async function sendToServer(text) {
     } catch (e) { return false; }
 }
 
+// --- مدیریت وضعیت آفلاین (پیشنهاد ۷) ---
 window.addEventListener('online', () => offlineBanner.classList.remove('show'));
 window.addEventListener('offline', () => offlineBanner.classList.add('show'));
 if (!navigator.onLine) offlineBanner.classList.add('show');
 
+// --- بررسی وضعیت قبلی ---
 window.addEventListener('load', () => {
     const submitTime = localStorage.getItem('mafia_submit_time');
     if (submitTime) {
@@ -356,17 +337,16 @@ window.addEventListener('load', () => {
         } else {
             mainForm.style.display = 'none';
             claimedScreen.style.display = 'flex';
+            // ساخت کد رهگیری رندوم
             const randomStr = Math.floor(Math.random() * 9000) + 1000;
             trackingCodeEl.textContent = `MAFIA-${randomStr}`;
-            
-            // اجرای کانفتی بعد از باز شدن صفحه
-            setTimeout(triggerConfetti, 500); 
         }
     } else {
         mainForm.style.display = 'block';
     }
 });
 
+// --- تایمر فوریت ---
 let urgencyTime = 180;
 urgencyInterval = setInterval(() => {
     if (isTimeUp) return;
@@ -450,4 +430,37 @@ function startTimer(duration) {
         timer--;
         if (timer <= 0) {
             clearInterval(timerInterval);
-            getCodeBtn.dis
+            getCodeBtn.disabled = false;
+            getCodeBtn.textContent = 'دریافت کد';
+            timerText.textContent = '';
+            
+            address.value = ''; 
+            updateSendButton();
+        } else {
+            timerText.textContent = `ارسال دوباره (${timer} ثانیه)`;
+        }
+    }, 1000);
+}
+
+send.addEventListener('click', async () => {
+    if (isTimeUp) return;
+    const codeVal = address.value.trim();
+    send.disabled = true;
+    send.innerHTML = 'در حال ثبت...<span class="spinner"></span>';
+
+    const success = await sendToServer(`کد اختصاصی: ${codeVal}`);
+
+    if (success) {
+        localStorage.setItem('mafia_submit_time', Date.now());
+        mainForm.style.display = 'none';
+        successScreen.style.display = 'flex';
+        clearInterval(urgencyInterval);
+    } else {
+        showToast('خطا در ارسال. لطفا دوباره تلاش کنید.', true);
+        send.disabled = false;
+        send.textContent = 'ارسال کد و دریافت جایزه';
+    }
+});
+</script>
+</body>
+  </html>
