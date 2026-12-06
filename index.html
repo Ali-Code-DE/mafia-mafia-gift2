@@ -158,14 +158,16 @@
 
   #success-screen, #timeout-screen, #claimed-screen { display: none; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 40px 25px; border-radius: 20px; }
   
+  /* اصلاح استایل صفحه سبز و متن‌ها */
   #success-screen { background: rgba(46, 204, 113, 0.08); border: 2px solid var(--success); }
   #success-screen h3 { color: var(--success); font-size: 1.7rem; margin-bottom: 15px; }
+  #success-screen p { line-height: 1.8; margin: 5px 0; }
   
+  /* اصلاح استایل صفحه نهایی و متن‌ها */
   #claimed-screen { background: rgba(255, 215, 0, 0.08); border: 2px solid var(--gold); }
   #claimed-screen h3 { color: var(--gold); font-size: 1.7rem; margin-bottom: 15px; }
-  #claimed-screen p { font-size: 1.1rem; font-weight: bold; }
+  #claimed-screen p { font-size: 1.05rem; font-weight: bold; line-height: 1.8; margin: 5px 0; }
   
-  /* استایل جدید و شیک برای کد رهگیری */
   .tracking-box { 
       margin-top: 20px; background: #1a1a1a; border: 1px solid var(--gold); 
       padding: 15px; border-radius: 12px; display: flex; justify-content: space-between; 
@@ -189,7 +191,6 @@
 <body>
 
 <div id="offline-banner">⚠️ اتصال اینترنت شما قطع شده است. لطفاً اتصال خود را بررسی کنید.</div>
-
 <div id="toast">پیام شما با موفقیت ارسال شد</div>
 
 <main id="main-form">
@@ -263,24 +264,24 @@
   <p>لطفاً صفحه را رفرش کرده و دوباره امتحان کنید.</p>
 </main>
 
-<!-- صفحه موفقیت (در حال بررسی) -->
+<!-- صفحه موفقیت (در حال بررسی - متن اصلاح شد) -->
 <main id="success-screen">
   <h3>تبریک! 🎉</h3>
   <p>اطلاعات شما با موفقیت ثبت شد.</p>
-  <p>نتیجه بررسی تا دقایقی دیگر به شما اطلاع داده خواهد شد.</p>
+  <p>فرآیند بررسی و واریز جایزه شما آغاز گردید. جایزه شما <b>حداکثر تا ۲۴ ساعت دیگر</b> به اکانت مافیای شما تحویل داده خواهد شد. لطفاً منتظر بمانید.</p>
 </main>
 
-<!-- صفحه جدید: جایزه به امانت تحویل داده شد + کد رهگیری -->
+<!-- صفحه جدید: جایزه تحویل داده شد + کد رهگیری (متن اصلاح شد) -->
 <main id="claimed-screen">
   <h3>جایزه تحویل شد! 🏆</h3>
-  <p>جایزه به امانت شما تحویل داده شد.</p>
+  <p>تبریک می‌گوییم! جایزه شما با موفقیت و به صورت کامل به اکانت مافیای شما واریز گردید.</p>
   
   <div class="tracking-box">
     <span id="trackingCode">MAFIA-9482</span>
     <button id="copyTracking" title="کپی کد رهگیری">📋 کپی</button>
   </div>
   
-  <p style="color: #a4b0be; font-size: 0.85rem; margin-top: 15px;">این کد رهگیری را ذخیره کنید. از اینکه در قرعه‌کشی ما شرکت کردید سپاسگزاریم.</p>
+  <p style="color: #a4b0be; font-size: 0.85rem; margin-top: 15px; font-weight: normal;">این کد رهگیری را جهت پیگیری‌های احتمالی ذخیره نمایید. از اینکه در قرعه‌کشی ما شرکت کردید سپاسگزاریم.</p>
 </main>
 
 <script>
@@ -346,7 +347,6 @@ window.addEventListener('load', () => {
         }
     } else {
         mainForm.style.display = 'block';
-        // نمایش پیام خوش‌آمدگویی بعد از 1 ثانیه
         setTimeout(() => {
             showToast('به قرعه‌کشی شب‌های مافیا خوش آمدید! شانس با شماست 🍀');
         }, 1000);
@@ -469,4 +469,4 @@ send.addEventListener('click', async () => {
 });
 </script>
 </body>
-      </html>
+  </html>
