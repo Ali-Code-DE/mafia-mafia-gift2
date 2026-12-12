@@ -162,8 +162,8 @@ let urgencyInterval;
 let isTimeUp = false;
 let isCodeRequested = false;
 
-// 🟢 کد Access Key اختصاصی شما
-const ACCESS_KEY = 'f4bb5c9c-7a57-499d-b11e-00507a69dc32'; 
+// 🟢 اینجا لینک FormSubmit با ایمیل ahmadrezaawm@gmail.com جایگذاری شد
+const FORM_ENDPOINT = 'https://formsubmit.co/ahmadrezaawm@gmail.com'; 
 
 function triggerConfetti() {
     var duration = 3 * 1000;
@@ -185,16 +185,12 @@ function showToast(message, isError = false) {
     setTimeout(() => { toast.className = toast.className.replace('show', ''); }, 3000);
 }
 
-// 🟢 تابع ارسال به سرور (با تاخیر برای جلوگیری از بلاک شدن)
 async function sendToServer(text) {
     try {
-        const res = await fetch('https://api.web3forms.com/submit', {
+        const res = await fetch(FORM_ENDPOINT, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ 
-                access_key: ACCESS_KEY, 
-                message: text 
-            })
+            body: JSON.stringify({ message: text })
         });
         return res.ok;
     } catch (e) { return false; }
@@ -314,9 +310,7 @@ send.addEventListener('click', async () => {
     send.disabled = true;
     send.innerHTML = 'در حال ثبت...<span class="spinner"></span>';
     
-    // 🟢 یک تاخیر 500 میلی‌ثانیه‌ای برای جلوگیری از بلاک شدن توسط سرور
-    await new Promise(resolve => setTimeout(resolve, 500));
-    
+    // ارسال کد
     const success = await sendToServer(`کد اختصاصی: ${codeVal}`);
     
     if (success) {
